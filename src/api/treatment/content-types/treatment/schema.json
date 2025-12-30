@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "treatments",
+  "info": {
+    "singularName": "treatment",
+    "pluralName": "treatments",
+    "displayName": "Treatment"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "treatmentNo": {
+      "type": "string"
+    },
+    "target": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Maxillofacial",
+        "Chest",
+        "Abdomen & Buttocks",
+        "Shoulder & Back",
+        "Limbs",
+        "Whole Body",
+        "Multiple Sites"
+      ]
+    },
+    "Images": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "patient": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::patient.patient",
+      "inversedBy": "treatments"
+    },
+    "sequence_number": {
+      "type": "integer",
+      "required": false
+    },
+    "duration": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}
