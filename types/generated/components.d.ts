@@ -62,6 +62,31 @@ export interface SharedSlider extends Struct.ComponentSchema {
   };
 }
 
+export interface TreatmentLesionRecord extends Struct.ComponentSchema {
+  collectionName: 'components_treatment_lesion_records';
+  info: {
+    displayName: 'LesionRecord';
+    icon: 'collapse';
+  };
+  attributes: {
+    duration: Schema.Attribute.Integer;
+    notes: Schema.Attribute.String;
+    part: Schema.Attribute.Enumeration<
+      [
+        'Maxillofacial',
+        'Chest',
+        'Abdomen & Buttocks',
+        'Shoulder & Back',
+        'Limbs',
+        'Whole Body',
+        'Multiple Sites',
+      ]
+    > &
+      Schema.Attribute.Required;
+    photos: Schema.Attribute.Media<'images', true> & Schema.Attribute.Required;
+  };
+}
+
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
@@ -70,6 +95,7 @@ declare module '@strapi/strapi' {
       'shared.rich-text': SharedRichText;
       'shared.seo': SharedSeo;
       'shared.slider': SharedSlider;
+      'treatment.lesion-record': TreatmentLesionRecord;
     }
   }
 }

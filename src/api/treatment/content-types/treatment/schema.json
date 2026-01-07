@@ -16,7 +16,7 @@
     },
     "target": {
       "type": "enumeration",
-      "required": true,
+      "required": false,
       "enum": [
         "Maxillofacial",
         "Chest",
@@ -47,6 +47,12 @@
     "duration": {
       "type": "integer",
       "default": 0
+    },
+    "details": {
+      "type": "component",
+      "component": "treatment.lesion-record",
+      "repeatable": true,
+      "required": true
     }
   }
 }

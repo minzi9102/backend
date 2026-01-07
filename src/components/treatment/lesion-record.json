@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_treatment_lesion_records",
+  "info": {
+    "displayName": "LesionRecord",
+    "icon": "collapse"
+  },
+  "options": {},
+  "attributes": {
+    "part": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Maxillofacial",
+        "Chest",
+        "Abdomen & Buttocks",
+        "Shoulder & Back",
+        "Limbs",
+        "Whole Body",
+        "Multiple Sites"
+      ]
+    },
+    "photos": {
+      "type": "media",
+      "multiple": true,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "duration": {
+      "type": "integer"
+    }
+  },
+  "config": {}
+}

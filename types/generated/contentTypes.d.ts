@@ -541,6 +541,8 @@ export interface ApiTreatmentTreatment extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    details: Schema.Attribute.Component<'treatment.lesion-record', true> &
+      Schema.Attribute.Required;
     duration: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
     Images: Schema.Attribute.Media<'images', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -562,8 +564,7 @@ export interface ApiTreatmentTreatment extends Struct.CollectionTypeSchema {
         'Whole Body',
         'Multiple Sites',
       ]
-    > &
-      Schema.Attribute.Required;
+    >;
     treatmentNo: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
